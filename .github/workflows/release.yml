@@ -36,13 +36,13 @@ jobs:
 
       - name: Testy
         if: steps.exists.outputs.skip == 'false'
-        run: node --test test/options.test.js
+        run: node --test test/sites.test.js
 
       - name: Spakuj wtyczkę
         if: steps.exists.outputs.skip == 'false'
         run: |
-          zip -r "kick-optimizer-v${{ steps.v.outputs.version }}.zip" \
-            manifest.json analytics-rules.json *.js *.html *.css icons _locales
+          zip -r "sitetrim-v${{ steps.v.outputs.version }}.zip" \
+            manifest.json *.js *.html *.css icons sites rules _locales
 
       - name: Wyciągnij opis wersji z CHANGELOG.md
         if: steps.exists.outputs.skip == 'false'
@@ -67,6 +67,6 @@ jobs:
         run: |
           if [ -f notes.md ]; then NOTES=(--notes-file notes.md); else NOTES=(--generate-notes); fi
           gh release create "v${{ steps.v.outputs.version }}" \
-            "kick-optimizer-v${{ steps.v.outputs.version }}.zip" \
-            --title "Kick Optimizer v${{ steps.v.outputs.version }}" \
+            "sitetrim-v${{ steps.v.outputs.version }}.zip" \
+            --title "SiteTrim v${{ steps.v.outputs.version }}" \
             "${NOTES[@]}"

@@ -1,10 +1,11 @@
-// Kick Optimizer – okienko. Przełączniki powstają z listy w options.js.
-const REPO = 'https://github.com/Grayekk/kick-optimizer';
+// SiteTrim – okienko. Pokazuje ustawienia strony z bieżącej karty; przełączniki powstają z listy w sites.js.
+const REPO = 'https://github.com/Grayekk/sitetrim';
 const TEXT = {
   pl: {
-    on: 'Optymalizacja włączona', off: 'Optymalizacja wyłączona',
-    count: (n, all) => `Włączone opcje: ${n} z ${all}`, offHint: 'Kick działa bez zmian',
-    reset: 'Przywróć domyślne', resetSure: 'Na pewno? Kliknij ponownie', resetDone: 'Przywrócono ✓',
+    on: (s) => `${s}: włączone`, off: (s) => `${s}: wyłączone`,
+    count: (n, all) => `Włączone opcje: ${n} z ${all}`, offHint: 'Strona działa bez zmian',
+    notHere: 'Na stronie z tej karty SiteTrim nic nie robi. Możesz ustawić jedną z obsługiwanych:', sites: 'Strona',
+    reset: (s) => `Przywróć domyślne: ${s}`, resetSure: 'Na pewno? Kliknij ponownie', resetDone: 'Przywrócono ✓',
     report: 'Coś nie działa? Zgłoś problem', lang: 'Język', auto: 'Język: auto',
     newVer: 'Dostępna nowa wersja', download: 'Pobierz', whatsNew: 'Co nowego',
     updHint: 'Rozpakuj paczkę do folderu wtyczki i podmień pliki. Przeładuje się sama, a ustawienia zostaną.',
@@ -12,9 +13,10 @@ const TEXT = {
     failed: 'Nie udało się sprawdzić wersji – kliknij, aby spróbować ponownie', checking: 'Sprawdzam…'
   },
   en: {
-    on: 'Optimization on', off: 'Optimization off',
-    count: (n, all) => `Options on: ${n} of ${all}`, offHint: 'Kick runs unchanged',
-    reset: 'Restore defaults', resetSure: 'Sure? Click again', resetDone: 'Restored ✓',
+    on: (s) => `${s}: on`, off: (s) => `${s}: off`,
+    count: (n, all) => `Options on: ${n} of ${all}`, offHint: 'The site runs unchanged',
+    notHere: 'SiteTrim does nothing on the site in this tab. You can set up a supported one:', sites: 'Site',
+    reset: (s) => `Restore defaults: ${s}`, resetSure: 'Sure? Click again', resetDone: 'Restored ✓',
     report: 'Something broken? Report it', lang: 'Language', auto: 'Language: auto',
     newVer: 'New version available', download: 'Download', whatsNew: "What's new",
     updHint: 'Unzip the package into the extension folder and replace the files. It reloads itself and keeps your settings.',
@@ -29,40 +31,60 @@ const el = (tag, props, ...kids) => {
   return e;
 };
 const version = chrome.runtime.getManifest().version;
-let S = { ...KO.DEFAULTS };
+let S = { ...ST.DEFAULTS };
 let T = TEXT.en;
+let lang = 'en';
+let site = ST.SITES[0];
+const key = (id) => site.id + '.' + id;
 
 function paint() {
-  $('enabled').checked = S.enabled;
-  $('hero').classList.toggle('on', S.enabled);
-  $('groups').classList.toggle('dim', !S.enabled);
-  $('heroTitle').textContent = S.enabled ? T.on : T.off;
-  $('heroCount').textContent = S.enabled ? T.count(KO.active(S).length, KO.OPTIONS.length) : T.offHint;
-  for (const o of KO.OPTIONS) $(o.id).checked = !!S[o.id];
+  const on = S[key('enabled')];
+  $('enabled').checked = on;
+  $('hero').classList.toggle('on', on);
+  $('groups').classList.toggle('dim', !on);
+  $('heroTitle').textContent = (on ? T.on : T.off)(site.name);
+  $('heroCount').textContent = on ? T.count(ST.active(site, S).length, site.options.length) : T.offHint;
+  for (const o of site.options) $(o.id).checked = !!S[key(o.id)];
 }
 
-// Teksty i przełączniki w wybranym języku (także po zmianie języka, bez przeładowania)
-function build() {
-  const lang = TEXT[S.uiLang] ? S.uiLang : /^pl/i.test(navigator.language) ? 'pl' : 'en';
-  T = TEXT[lang];
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-t]').forEach((e) => (e.textContent = T[e.dataset.t]));
-  $('reset').textContent = T.reset;
-  $('groups').replaceChildren(...KO.GROUPS.map((g) => el('section', {}, el('h2', { textContent: g[lang] }),
+// Ustawienia wybranej strony
+function showSite(next) {
+  site = next;
+  document.documentElement.style.setProperty('--accent', site.color);
+  for (const b of $('sites').children) b.setAttribute('aria-pressed', String(b.dataset.id === site.id));
+  disarm();
+  $('groups').replaceChildren(...site.groups.map((g) => el('section', {}, el('h2', { textContent: g[lang] }),
     ...g.options.map((o) => {
       const [title, hint] = o[lang];
       const box = el('input', { type: 'checkbox', id: o.id });
-      box.addEventListener('change', () => save({ [o.id]: box.checked }));
+      box.addEventListener('change', () => save({ [key(o.id)]: box.checked }));
       const txt = el('span', { className: 'txt' }, title);
       if (hint) txt.append(el('small', { textContent: hint }));
       return el('label', { className: 'row' }, txt, box);
     }))));
+  paint();
+}
+
+// Całe okienko w wybranym języku (także po zmianie języka, bez przeładowania)
+function build() {
+  lang = TEXT[S.uiLang] ? S.uiLang : /^pl/i.test(navigator.language) ? 'pl' : 'en';
+  T = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((e) => (e.textContent = T[e.dataset.t]));
+  $('sites').setAttribute('aria-label', T.sites);
+  $('sites').replaceChildren(...ST.SITES.map((s) => {
+    const b = el('button', { type: 'button', textContent: s.name });
+    b.dataset.id = s.id;
+    b.style.setProperty('--dot', s.color);
+    b.addEventListener('click', () => showSite(s));
+    return b;
+  }));
   const sel = $('uiLang');
   sel.setAttribute('aria-label', T.lang);
   sel.replaceChildren(...[['auto', T.auto], ['pl', 'Polski'], ['en', 'English']]
     .map(([value, textContent]) => el('option', { value, textContent })));
   sel.value = S.uiLang;
-  paint();
+  showSite(site);
 }
 
 function save(patch) {
@@ -71,34 +93,37 @@ function save(patch) {
   paint();
 }
 
-$('enabled').addEventListener('change', () => save({ enabled: $('enabled').checked }));
+$('enabled').addEventListener('change', () => save({ [key('enabled')]: $('enabled').checked }));
 $('uiLang').addEventListener('change', () => { save({ uiLang: $('uiLang').value }); build(); checkUpdate(false); });
 
-// Przywracanie domyślnych: dwa kliknięcia, żeby nie skasować ustawień przypadkiem
+// Przywracanie domyślnych: dwa kliknięcia, żeby nie skasować ustawień przypadkiem. Tylko wybrana strona.
 let armed = null;
+function disarm() {
+  clearTimeout(armed);
+  armed = null;
+  $('reset').classList.remove('confirm');
+  $('reset').textContent = T.reset(site.name);
+}
 $('reset').addEventListener('click', () => {
-  const btn = $('reset');
-  const back = () => { armed = null; btn.classList.remove('confirm'); btn.textContent = T.reset; };
   if (!armed) {
-    btn.classList.add('confirm');
-    btn.textContent = T.resetSure;
-    armed = setTimeout(back, 4000);
+    $('reset').classList.add('confirm');
+    $('reset').textContent = T.resetSure;
+    armed = setTimeout(disarm, 4000);
     return;
   }
-  clearTimeout(armed);
-  save({ ...KO.DEFAULTS, uiLang: S.uiLang });
-  back();
-  btn.textContent = T.resetDone;
-  setTimeout(() => { if (!armed) btn.textContent = T.reset; }, 1500);
+  disarm();
+  save(Object.fromEntries(Object.entries(ST.DEFAULTS).filter(([k]) => k.startsWith(site.id + '.'))));
+  $('reset').textContent = T.resetDone;
+  setTimeout(() => { if (!armed) disarm(); }, 1500);
 });
 
-// Formularz na GitHubie z wpisaną wersją wtyczki, przeglądarką i włączonymi opcjami
+// Formularz na GitHubie z wpisaną wersją wtyczki, przeglądarką, stroną i włączonymi opcjami
 $('report').addEventListener('click', () => {
   const chromium = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || '';
   const browser = [navigator.brave ? 'Brave' : '', 'Chromium ' + chromium, navigator.userAgentData?.platform]
     .filter(Boolean).join(' / ');
   $('report').href = REPO + '/issues/new?' + new URLSearchParams({
-    template: 'bug_report.yml', version, browser, options: KO.active(S).join(', ')
+    template: 'bug_report.yml', version, browser, options: site.name + ': ' + ST.active(site, S).join(', ')
   });
 });
 
@@ -122,5 +147,18 @@ async function checkUpdate(force) {
 }
 $('status').addEventListener('click', () => checkUpdate(true));
 
-$('ver').textContent = 'v' + version;
-chrome.storage.sync.get(KO.DEFAULTS).then((s) => { S = s; build(); checkUpdate(false); });
+// Adres karty widzimy tylko po kliknięciu ikony (uprawnienie activeTab)
+async function currentSite() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  try { return ST.siteFor(new URL(tab.url).hostname); } catch (_) { return null; }
+}
+
+(async () => {
+  $('ver').textContent = 'v' + version;
+  const [settings, here] = await Promise.all([chrome.storage.sync.get(ST.DEFAULTS), currentSite()]);
+  S = settings;
+  if (here) site = here;
+  $('note').hidden = !!here;
+  build();
+  checkUpdate(false);
+})();

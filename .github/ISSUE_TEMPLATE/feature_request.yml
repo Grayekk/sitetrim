@@ -1,5 +1,5 @@
 name: 💡 Pomysł albo nowa opcja
-description: Zaproponuj, co jeszcze wyłączyć lub ukryć na Kicku.
+description: Zaproponuj, co jeszcze wyłączyć lub ukryć albo jaką stronę dodać.
 title: "[Pomysł] "
 labels: ["enhancement"]
 body:
@@ -14,4 +14,4 @@ body:
     id: url
     attributes:
       label: Strona, na której to widać
-      placeholder: https://kick.com/...
+      placeholder: https://...

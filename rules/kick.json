@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "platform.datazoom.io"
+      ],
+      "initiatorDomains": [
+        "kick.com"
+      ]
+    }
+  }
+]

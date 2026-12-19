@@ -1,0 +1,67 @@
+/* SiteTrim – reguły dla kick.com.
+   Każda działa tylko wtedy, gdy jej nazwa jest w atrybucie data-st na <html> (ustawia go content.js).
+   Selektory: id, data-* i data-testid, bo klasy Tailwinda zmieniają się przy aktualizacjach strony. */
+
+/* ===== Efekty i animacje ===== */
+
+html[data-st~="ambient"] [data-page-background] { display: none !important; }
+
+html[data-st~="blur"] *,
+html[data-st~="blur"] *::before,
+html[data-st~="blur"] *::after,
+html[data-st~="blur"] *::backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 0.01ms zamiast 0s: zdarzenia animationend i transitionend nadal przychodzą, a czekają na nie
+   skrypty strony (zamykanie okien, menu). Emotki to obrazki GIF/WebP, więc CSS ich nie zatrzymuje;
+   7TV obraca i odbija emotki przez CSS, dlatego jest pominięte. */
+html[data-st~="animations"] *:not(.seventv-emote, .seventv-emote-container, .seventv-emote-container *),
+html[data-st~="animations"] *:not(.seventv-emote, .seventv-emote-container, .seventv-emote-container *)::before,
+html[data-st~="animations"] *:not(.seventv-emote, .seventv-emote-container, .seventv-emote-container *)::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+
+/* data-st-goal / -marquee / -scroll dopisuje content.js po nazwie animacji */
+html[data-st~="goal"] [data-st-goal],
+html[data-st~="goal"] [data-st-goal]::before,
+html[data-st~="goal"] [data-st-goal]::after,
+html[data-st~="marquee"] [data-st-marquee],
+html[data-st~="marquee"] [data-st-marquee]::before,
+html[data-st~="marquee"] [data-st-marquee]::after,
+html[data-st~="scroll"] [data-st-scroll],
+html[data-st~="scroll"] [data-st-scroll]::before,
+html[data-st~="scroll"] [data-st-scroll]::after {
+  animation: none !important;
+}
+
+html[data-st~="squarePlayer"] [data-stream-zoom-target] { border-radius: 0 !important; }
+
+/* ===== Ukrywanie elementów ===== */
+
+html[data-st~="hideKicks"] [data-testid="kicks-top-nav"],
+html[data-st~="hideKicks"] header [data-testid="kicks-value"],
+
+html[data-st~="hideRewards"] [data-testid="rewards-hub-still-icon"],
+html[data-st~="hideRewards"] :is(button, a):has([data-testid="rewards-hub-still-icon"]),
+
+html[data-st~="hideGifts"] [data-testid="gift-sub-button"],
+html[data-st~="hideGifts"] [data-testid="gift-shop-button"],
+
+html[data-st~="hideReplay"] header button:has(svg[data-ds-icon="SparkleFilled"]),
+
+html[data-st~="hideViewers"] [data-testid="viewer-count"],
+
+html[data-st~="hideLeaderboard"] [data-leaderboard="true"],
+
+html[data-st~="hideRecommended"] [data-testid^="sidebar-recommended-channel"],
+html[data-st~="hideRecommended"] #sidebar-wrapper section:has([data-testid^="sidebar-recommended-channel"]):not(:has([data-testid^="sidebar-following-channel"])),
+
+/* miniodtwarzacz (#mini-player-dock) siedzi w pasku bocznym, więc gdy gra, pasek zostaje */
+html[data-st~="hideSidebar"] #sidebar-wrapper:not(:has(#mini-player-dock > :is([data-docked="true"][data-fade="shown"], [data-shown="true"]))) {
+  display: none !important;
+}

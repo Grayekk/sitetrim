@@ -1,12 +1,12 @@
 name: 🐞 Coś przestało działać
-description: Opcja nie działa, zniknęło za dużo albo Kick zachowuje się dziwnie.
+description: Opcja nie działa, zniknęło za dużo albo strona zachowuje się dziwnie.
 title: "[Błąd] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Dzięki za zgłoszenie! Kick często zmienia stronę, więc reguły czasem trzeba poprawić.
+        Dzięki za zgłoszenie! Strony często się zmieniają, więc reguły czasem trzeba poprawić.
         Najszybciej zgłosisz problem przyciskiem **„Coś nie działa? Zgłoś problem”** na dole okienka wtyczki – wersja, przeglądarka i włączone opcje wpiszą się same.
         *You can write in English too.*
 
@@ -21,19 +21,19 @@ body:
   - type: input
     id: url
     attributes:
-      label: Na jakiej stronie Kicka?
-      placeholder: https://kick.com/...
+      label: Na jakiej stronie?
+      placeholder: https://...
 
   - type: input
     id: options
     attributes:
-      label: Włączone opcje
+      label: Strona i włączone opcje
       description: Jeśli wiesz, po wyłączeniu której opcji problem znika, dopisz ją w opisie wyżej.
 
   - type: input
     id: version
     attributes:
-      label: Wersja Kick Optimizer
+      label: Wersja SiteTrim
       description: Widać ją w nagłówku okienka.
       placeholder: "1.0"
     validations:
@@ -50,5 +50,5 @@ body:
     attributes:
       label: Sprawdzone
       options:
-        - label: Problem znika po wyłączeniu głównego przełącznika Kick Optimizer.
+        - label: Problem znika po wyłączeniu głównego przełącznika SiteTrim.
         - label: Odświeżyłem(-am) stronę (F5) i mam najnowszą wersję z zakładki Releases.

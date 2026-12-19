@@ -1,3 +1,5 @@
 {
-  "extDesc": { "message": "Lżejszy Kick: wyłącza poświatę, rozmycia i zbędne animacje. Animowane emotki zostają." }
+  "extDesc": {
+    "message": "Lżejszy Kick i Twitch: wyłącza zbędne animacje i efekty. Każda strona ma własne ustawienia, a animowane emotki zostają."
+  }
 }

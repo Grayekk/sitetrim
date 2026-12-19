@@ -1,12 +1,24 @@
 # Lista zmian
 
-Wszystkie ważniejsze zmiany w Kick Optimizer. Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
+Wszystkie ważniejsze zmiany w SiteTrim (do wersji 1.1: Kick Optimizer). Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 > **Jak dopisywać:** zmiany zapisuj w sekcji **[Nieopublikowane]**. Przy wydaniu zmień jej nagłówek na `## [X.Y] – RRRR-MM-DD`
 > (taki sam numer jak `"version"` w `manifest.json`) i dodaj nad nią nową, pustą sekcję **[Nieopublikowane]**.
 > Opis z tej sekcji trafi automatycznie do wydania na GitHubie.
 
 ## [Nieopublikowane]
+
+## [2.0] – 2026-12-19
+
+**Kick Optimizer nazywa się teraz SiteTrim** i obsługuje więcej niż jedną stronę. Ustawienia Kicka przenoszą się same.
+
+### Dodano
+- **Twitch**: wyłączanie animacji (także hype train i konfetti), zatrzymanie przewijanego rankingu i tła prezentów, krótszy czat (60 wiadomości), ukrywanie nakładek na filmie, wyróżnień, licznika widzów, Prime, Bits i paska bocznego, zwykłe kolory nicków 7TV, blokada comScore i Amazon Ads.
+- **Okienko rozpoznaje stronę** z bieżącej karty i pokazuje jej opcje. Każda strona ma własny główny przełącznik i przywracanie domyślnych.
+
+### Zmieniono
+- Nowa nazwa, nowe logo i nowy adres: `github.com/Grayekk/sitetrim` (stary przekierowuje).
+- Nowe uprawnienie `activeTab`: po kliknięciu ikony wtyczka widzi, która strona jest w karcie.
 
 ## [1.1] – 2026-12-19
 
@@ -24,6 +36,7 @@ Pierwsza wersja.
 - **Okienko** z osobnym przełącznikiem dla każdej opcji i jednym głównym. Zmiany działają od razu, bez odświeżania strony.
 - Język polski i angielski, przywracanie domyślnych, powiadomienie o nowej wersji i samo-przeładowanie.
 
-[Nieopublikowane]: https://github.com/Grayekk/kick-optimizer/compare/v1.1...HEAD
-[1.1]: https://github.com/Grayekk/kick-optimizer/compare/v1.0...v1.1
-[1.0]: https://github.com/Grayekk/kick-optimizer/releases/tag/v1.0
+[Nieopublikowane]: https://github.com/Grayekk/sitetrim/compare/v2.0...HEAD
+[2.0]: https://github.com/Grayekk/sitetrim/compare/v1.1...v2.0
+[1.1]: https://github.com/Grayekk/sitetrim/compare/v1.0...v1.1
+[1.0]: https://github.com/Grayekk/sitetrim/releases/tag/v1.0

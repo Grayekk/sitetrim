@@ -2,13 +2,13 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Kick Optimizer</title>
+<title>SiteTrim</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <img src="icons/icon48.png" alt="">
-    <h1>Kick Optimizer</h1>
+    <h1>SiteTrim</h1>
     <span id="ver"></span>
     <button type="button" id="status" hidden></button>
   </header>
@@ -22,6 +22,9 @@
     <small data-t="updHint"></small>
   </div>
 
+  <nav id="sites"></nav>
+  <p id="note" hidden data-t="notHere"></p>
+
   <label class="hero" id="hero">
     <span class="txt"><b id="heroTitle"></b><small id="heroCount" aria-live="polite"></small></span>
     <input type="checkbox" id="enabled" class="big">
@@ -32,12 +35,12 @@
   <footer>
     <button type="button" class="btn" id="reset"></button>
     <div class="links">
-      <a id="report" href="https://github.com/Grayekk/kick-optimizer/issues" target="_blank" rel="noopener" data-t="report"></a>
+      <a id="report" href="https://github.com/Grayekk/sitetrim/issues" target="_blank" rel="noopener" data-t="report"></a>
       <select id="uiLang"></select>
     </div>
   </footer>
 
-  <script src="options.js"></script>
+  <script src="sites.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

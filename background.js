@@ -1,23 +1,38 @@
-// Kick Optimizer – service worker: blokada analityki, sprawdzanie aktualizacji (GitHub Releases)
+// SiteTrim – service worker: blokada analityki, sprawdzanie aktualizacji (GitHub Releases)
 // i samo-przeładowanie wtyczki wgranej z folderu.
-importScripts('options.js');
+importScripts('sites.js');
 
-// ===== Blokada analityki (gotowa reguła z analytics-rules.json, włączana i wyłączana) =====
+// ===== Przeniesienie ustawień z Kick Optimizer 1.x („ambient” → „kick.ambient”) =====
+async function migrate() {
+  const all = await chrome.storage.sync.get(null);
+  const old = Object.keys(all).filter((k) => k !== 'uiLang' && !k.includes('.'));
+  if (!old.length) return;
+  const moved = {};
+  for (const k of old) if (('kick.' + k) in ST.DEFAULTS && !(('kick.' + k) in all)) moved['kick.' + k] = all[k];
+  await chrome.storage.sync.set(moved);
+  await chrome.storage.sync.remove(old);
+}
+
+// ===== Blokada analityki: każda strona ma gotowy zestaw reguł w rules/<strona>.json =====
 async function syncAnalytics() {
-  const on = KO.active(await chrome.storage.sync.get(KO.DEFAULTS)).includes('blockAnalytics');
-  await chrome.declarativeNetRequest.updateEnabledRulesets(
-    on ? { enableRulesetIds: ['analytics'] } : { disableRulesetIds: ['analytics'] });
+  const settings = await chrome.storage.sync.get(ST.DEFAULTS);
+  const enableRulesetIds = [], disableRulesetIds = [];
+  for (const site of ST.SITES) {
+    const network = site.options.filter((o) => o.network).map((o) => o.id);
+    if (!network.length) continue;
+    const on = ST.active(site, settings).some((id) => network.includes(id));
+    (on ? enableRulesetIds : disableRulesetIds).push(site.id);
+  }
+  await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds, disableRulesetIds });
 }
 let queue = Promise.resolve();
-const queueSync = () => (queue = queue.then(syncAnalytics).catch((e) => console.warn('Kick Optimizer:', e)));
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync' && ('enabled' in changes || 'blockAnalytics' in changes)) queueSync();
-});
+const enqueue = (job) => (queue = queue.then(job).catch((e) => console.warn('SiteTrim:', e)));
+chrome.storage.onChanged.addListener((_changes, area) => { if (area === 'sync') enqueue(syncAnalytics); });
 
 // ===== Sprawdzanie aktualizacji =====
 // Wtyczka wgrana z folderu nie aktualizuje się sama, więc co kilka godzin pytamy GitHuba
 // o numer najnowszego wydania. To zwykłe zapytanie o publiczne dane repozytorium.
-const RELEASES_API = 'https://api.github.com/repos/Grayekk/kick-optimizer/releases/latest';
+const RELEASES_API = 'https://api.github.com/repos/Grayekk/sitetrim/releases/latest';
 const UPDATE_EVERY = 12 * 60 * 60 * 1000;
 
 function isNewer(remote, local) {
@@ -83,7 +98,8 @@ async function reloadIfFolderChanged() {
 function start(force) {
   chrome.alarms.create('update', { periodInMinutes: 6 * 60 });
   chrome.alarms.create('selfreload', { periodInMinutes: 0.5 });
-  queueSync();
+  enqueue(migrate);
+  enqueue(syncAnalytics);
   checkUpdate(force);
 }
 chrome.runtime.onInstalled.addListener(() => start(true));

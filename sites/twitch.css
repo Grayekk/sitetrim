@@ -1,0 +1,53 @@
+/* SiteTrim – reguły dla twitch.tv.
+   Każda działa tylko wtedy, gdy jej nazwa jest w atrybucie data-st na <html> (ustawia go content.js).
+   Selektory: data-a-target, data-test-selector i stałe klasy (chat-line__*, community-highlight);
+   krótkie losowe klasy zmieniają się przy aktualizacjach strony. */
+
+/* ===== Efekty i animacje ===== */
+
+/* 0.01ms zamiast 0s: zdarzenia animationend i transitionend nadal przychodzą, a czekają na nie skrypty
+   strony. animation-delay zostaje, a "animation: none" celowo tu nie ma: kręcące się cyfry (reel-spin)
+   kończą animację na właściwej cyfrze i bez niej pokazałyby złą liczbę.
+   Pominięte: pasek czasu wyróżnień (odlicza 2 minuty) oraz emotki 7TV obracane przez CSS. */
+html[data-st~="animations"] *:not([data-a-target="tw-progress-bar-animation"], .seventv-emote, .seventv-emote-container, .seventv-emote-container *),
+html[data-st~="animations"] *:not(.seventv-emote, .seventv-emote-container, .seventv-emote-container *)::before,
+html[data-st~="animations"] *:not(.seventv-emote, .seventv-emote-container, .seventv-emote-container *)::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+
+/* data-st-marquee / -gradient dopisuje content.js po nazwie animacji */
+html[data-st~="marquee"] [data-st-marquee],
+html[data-st~="gradient"] [data-st-gradient] {
+  animation: none !important;
+}
+
+/* ===== Czat i wideo ===== */
+
+html[data-st~="shortChat"] [data-test-selector="chat-scrollable-area__message-container"] > :nth-last-child(n+61),
+
+html[data-st~="hideOverlay"] .extensions-video-overlay-size-container,
+
+/* ===== Ukrywanie elementów ===== */
+
+html[data-st~="hideHighlights"] .community-highlight,
+html[data-st~="hideHighlights"] .community-highlight-stack__backlog-card,
+
+html[data-st~="hideViewers"] [data-a-target="animated-channel-viewers-count"],
+
+html[data-st~="hidePrime"] .top-nav__prime,
+
+html[data-st~="hideBits"] [data-a-target="top-nav-get-bits-button"],
+html[data-st~="hideBits"] [data-a-target="bits-button"],
+
+html[data-st~="hideSidebar"] [data-a-target="side-nav-bar"] {
+  display: none !important;
+}
+
+/* 7TV rysuje kolor nicka jako obrazek tła przycięty do liter */
+html[data-st~="plainNames"] :is([data-a-target="chat-message-username"], .seventv-chat-user-username) {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}

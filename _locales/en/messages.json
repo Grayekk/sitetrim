@@ -1,3 +1,5 @@
 {
-  "extDesc": { "message": "A lighter Kick: turns off the ambient glow, blur and needless animations. Animated emotes stay." }
+  "extDesc": {
+    "message": "A lighter Kick and Twitch: turns off needless animations and effects. Each site has its own settings, and animated emotes stay."
+  }
 }
