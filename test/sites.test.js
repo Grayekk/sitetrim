@@ -26,6 +26,7 @@ for (const s of ST.SITES) {
 
   test(s.name + ': strona jest w manifeście i ma regułę sieciową, jeśli jej używa', () => {
     const cs = manifest.content_scripts.find((c) => c.css.includes(`sites/${s.id}.css`));
+    assert.deepEqual(cs.js, ['sites.js', 'monitor.js', 'content.js']);
     assert.deepEqual(cs.matches, [`https://${s.host}/*`, `https://*.${s.host}/*`]);
     assert.equal(rulesets.some((r) => r.id === s.id), s.options.some((o) => o.network));
   });

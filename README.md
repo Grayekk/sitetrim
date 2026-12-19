@@ -48,13 +48,13 @@ Na innych stronach wtyczka **w ogóle się nie uruchamia**. Chcesz kolejną? [Za
 ## ✨ Funkcje
 
 ### 🟢 Kick
-- **Cisza na stronie głównej** (domyślnie włączona) – polecany stream nie odpala się sam i nic nie pobiera. Miniodtwarzacz działa dalej.
+- **Cisza na stronie głównej** (domyślnie włączona) – polecany stream nie odpala się sam i nic nie pobiera. Miniodtwarzacz działa dalej. Możesz też **usunąć całą karuzelę** osobną opcją.
 - **Efekty i animacje** (domyślnie wyłączane): poświata (ambient mode), rozmycie „szkła”, animacje i przejścia, paski celu, przewijany ranking, efekty przewijania, zaokrąglone rogi odtwarzacza.
 - **Do ukrycia**: KICKs, nagrody, prezenty, baner „Replay”, licznik widzów, ranking, polecane kanały, cały pasek boczny (wraca, gdy gra w nim miniodtwarzacz).
 - **Do zablokowania**: analityka odtwarzacza (`platform.datazoom.io`).
 
 ### 🟣 Twitch
-- **Cisza na stronie głównej** (domyślnie włączona) – polecany stream rusza dopiero po kliknięciu ▶.
+- **Cisza na stronie głównej** (domyślnie włączona) – polecany stream rusza dopiero po kliknięciu ▶. Możesz też **usunąć całą karuzelę** osobną opcją.
 - **Efekty i animacje** (domyślnie wyłączane): animacje i przejścia, w tym hype train i konfetti, przewijany ranking prezentów, przelewające się tło prezentów.
 - **Krótszy czat** (domyślnie włączony) – zostaje 60 ostatnich wiadomości zamiast ok. 150. Przewijając czat w górę, zobaczysz tylko te 60.
 - **Nakładki na filmie** (domyślnie ukryte) – interaktywne dodatki streamera. Jeśli z nich korzystasz, wyłącz tę opcję.
@@ -69,6 +69,12 @@ Na innych stronach wtyczka **w ogóle się nie uruchamia**. Chcesz kolejną? [Za
 - **Główny przełącznik osobno dla każdej strony** – wyłączysz Kicka bez ruszania Twitcha.
 - Zmiany działają **od razu** na otwartych kartach, bez odświeżania.
 - **Przywracanie domyślnych** dla wybranej strony, język polski i angielski.
+
+### 🩺 Samokontrola i miniraport
+- **Wtyczka sama zauważa, że strona się zmieniła.** Kilkanaście sekund po wejściu na stronę raz sprawdza, czy są na niej elementy, na których opierają się opcje.
+- Gdy któregoś brakuje na kilku różnych stronach z rzędu, na ikonie pojawia się **!**, a w okienku lista opcji, które mogą nie działać.
+- **Kopiuj raport / Zapisz plik** – gotowy opis do naprawy: czego brakuje, podobne nazwy na stronie, co ją teraz obciąża i dziennik zmian. Możesz go zrobić w każdej chwili.
+- Nie wszystko da się sprawdzić samemu: reguły ogólne (animacje, rozmycie), blokady sieciowe i elementy pojawiające się rzadko nie wywołują alarmu.
 
 ### 😀 Czego wtyczka nie rusza
 - **Emotek** – to animowane obrazki, których wyłączenie animacji strony nie zatrzymuje. Efekty emotek z 7TV są pominięte celowo.
@@ -118,6 +124,8 @@ Zużycie procesora zmierzone na jednym komputerze (Windows 11, okno 1600×900), 
 
 ## 🐞 Coś przestało działać?
 
+Jeśli na ikonie jest **!**, otwórz okienko, kliknij **Kopiuj raport** i wklej go do zgłoszenia.
+
 Strony często się zmieniają, więc któraś opcja może z czasem przestać działać albo ukryć za dużo. Wyłącz główny przełącznik tej strony i sprawdź, czy problem znika. Potem wyłączaj opcje po kolei, aż znajdziesz winną, i kliknij **„Coś nie działa? Zgłoś problem”** na dole okienka.
 
 Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.md).
@@ -127,6 +135,7 @@ Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.m
 ## 🔒 Prywatność
 
 - Wtyczka **nie zbiera żadnych danych**. Działa tylko na `kick.com` i `twitch.tv`, nie czyta czatu ani konta.
+- **Samokontrola** zapisuje tylko w przeglądarce, które elementy strony były widoczne i kiedy. Raport nie zawiera adresu, nazwy kanału, nicków ani treści czatu i **nigdzie nie wysyła się sam**. Obejrzyj go przed wklejeniem do publicznego zgłoszenia.
 - Jedyne połączenie z internetem to pytanie GitHuba o numer najnowszej wersji (`api.github.com`, mniej więcej co 12 godzin).
 - Ustawienia trzymane są w pamięci przeglądarki (`chrome.storage`).
 - Uprawnienia: `storage` (ustawienia), `activeTab` (po kliknięciu ikony: która strona jest w karcie), `alarms` (sprawdzanie wersji i samo-przeładowanie), `declarativeNetRequest` (blokada analityki).
@@ -136,6 +145,7 @@ Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.m
 ## ➕ Jak dodać stronę
 
 1. Dopisz ją w [`sites.js`](sites.js): nazwa, domena, kolor i lista opcji. Okienko zbuduje się samo.
+   Pole `check` mówi samokontroli, po czym poznać, że opcja ma jeszcze na czym działać.
 2. Dodaj `sites/<strona>.css` z regułą `html[data-st~="nazwaOpcji"] …` dla każdej opcji.
 3. Dopisz domenę w `content_scripts` w `manifest.json`. Jeśli strona ma opcję sieciową, dodaj też `rules/<strona>.json`.
 4. Uruchom `node --test` – test sprawdzi, czy wszystko do siebie pasuje.
@@ -151,6 +161,7 @@ Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.m
 | `sites/*.css` | Reguły dla każdej strony |
 | `rules/*.json` | Blokady analityki dla każdej strony |
 | `content.js` | Na stronie: mówi, które reguły mają działać, i oznacza animacje po nazwie, wstrzymuje stream na głównej |
+| `monitor.js` | Na stronie: samokontrola, dziennik zmian i miniraport |
 | `background.js` | Service worker: blokady, sprawdzanie aktualizacji, samo-przeładowanie |
 | `popup.html` / `popup.js` / `styles.css` | Okienko |
 | `_locales/` | Opis wtyczki na stronie rozszerzeń |
@@ -180,7 +191,9 @@ Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo uru
 
 **Twitch, on by default:** no animations (including the hype train and confetti), still leaderboard and gift backgrounds, chat limited to the last 60 messages, no extension overlays on the video.
 
-**Both sites, on by default:** the featured stream on the home page does not autoplay; the mini player still works.
+**Both sites, on by default:** the featured stream on the home page does not autoplay; the mini player still works. A separate option removes the whole carousel.
+
+**Self-check:** when a site changes and an option may stop working, the icon shows **!** and the popup offers a ready report to copy or save. It contains no channel names or chat and is never sent automatically.
 
 **Optional:** hide sidebars, viewer counts, highlights, gift, Bits and Prime buttons; plain 7TV name colours; block analytics.
 

@@ -6,6 +6,10 @@ const TEXT = {
     count: (n, all) => `Włączone opcje: ${n} z ${all}`, offHint: 'Strona działa bez zmian',
     notHere: 'Na stronie z tej karty SiteTrim nic nie robi. Możesz ustawić jedną z obsługiwanych:', sites: 'Strona',
     reset: (s) => `Przywróć domyślne: ${s}`, resetSure: 'Na pewno? Kliknij ponownie', resetDone: 'Przywrócono ✓',
+    diagOk: 'Samokontrola: bez zmian', diagNew: 'Samokontrola', diagBad: (s, n) => `${s} zmienił stronę. Opcje, które mogą nie działać: ${n}`,
+    diagAt: (t) => `Ostatnio sprawdzono: ${t}`, diagWait: 'Wtyczka sama sprawdza, czy strona się nie zmieniła. Jeszcze nic nie sprawdziła.',
+    diagHelp: 'Skopiuj raport i wyślij go do naprawy.', diagCopy: 'Kopiuj raport', diagSave: 'Zapisz plik', diagDismiss: 'Odrzuć',
+    copied: 'Skopiowano ✓', noReport: (s) => `Wejdź na ${s} w tej karcie, odśwież ją (F5) i spróbuj ponownie.`, rowBad: 'Strona się zmieniła, może nie działać',
     report: 'Coś nie działa? Zgłoś problem', lang: 'Język', auto: 'Język: auto',
     newVer: 'Dostępna nowa wersja', download: 'Pobierz', whatsNew: 'Co nowego',
     updHint: 'Rozpakuj paczkę do folderu wtyczki i podmień pliki. Przeładuje się sama, a ustawienia zostaną.',
@@ -17,6 +21,10 @@ const TEXT = {
     count: (n, all) => `Options on: ${n} of ${all}`, offHint: 'The site runs unchanged',
     notHere: 'SiteTrim does nothing on the site in this tab. You can set up a supported one:', sites: 'Site',
     reset: (s) => `Restore defaults: ${s}`, resetSure: 'Sure? Click again', resetDone: 'Restored ✓',
+    diagOk: 'Self-check: no changes', diagNew: 'Self-check', diagBad: (s, n) => `${s} changed its page. Options that may not work: ${n}`,
+    diagAt: (t) => `Last checked: ${t}`, diagWait: 'The extension checks on its own whether the site has changed. Nothing checked yet.',
+    diagHelp: 'Copy the report and send it in for a fix.', diagCopy: 'Copy report', diagSave: 'Save file', diagDismiss: 'Dismiss',
+    copied: 'Copied ✓', noReport: (s) => `Open ${s} in this tab, refresh it (F5) and try again.`, rowBad: 'The site changed, this may not work',
     report: 'Something broken? Report it', lang: 'Language', auto: 'Language: auto',
     newVer: 'New version available', download: 'Download', whatsNew: "What's new",
     updHint: 'Unzip the package into the extension folder and replace the files. It reloads itself and keeps your settings.',
@@ -35,6 +43,8 @@ let S = { ...ST.DEFAULTS };
 let T = TEXT.en;
 let lang = 'en';
 let site = ST.SITES[0];
+let tab = null; // bieżąca karta i obsługiwana strona, która w niej jest
+let here = null;
 const key = (id) => site.id + '.' + id;
 
 function paint() {
@@ -63,7 +73,65 @@ function showSite(next) {
       return el('label', { className: 'row' }, txt, box);
     }))));
   paint();
+  paintDiag();
 }
+
+// ===== Samokontrola: stan z monitor.js i raport do skopiowania =====
+const monitorKey = () => 'monitor.' + site.id;
+async function paintDiag() {
+  const shown = site;
+  const state = (await chrome.storage.local.get(monitorKey()))[monitorKey()];
+  if (shown !== site) return;
+  const current = state?.version === version ? state : null;
+  const broken = site.options.filter((o) => current?.options[o.id]?.broken);
+  for (const o of site.options) {
+    const row = $(o.id).closest('.row');
+    row.classList.toggle('bad', broken.includes(o));
+    row.title = broken.includes(o) ? T.rowBad : '';
+  }
+  const box = $('diag');
+  box.classList.toggle('bad', broken.length > 0);
+  // problem pokazujemy na górze, a spokojny stan na dole
+  if (broken.length) $('hero').after(box); else $('groups').after(box);
+  $('diagTitle').textContent = broken.length ? T.diagBad(site.name, broken.length) : current ? T.diagOk : T.diagNew;
+  $('diagText').textContent = broken.length ? T.diagHelp : current
+    ? T.diagAt(new Date(current.checkedAt).toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' })) : T.diagWait;
+  for (const id of ['diagCopy', 'diagSave', 'diagDismiss']) $(id).textContent = T[id];
+  $('diagDismiss').hidden = !broken.length;
+}
+// Świeży raport z otwartej karty, a gdy jej nie ma – ten zapisany w chwili wykrycia zmiany
+async function getReport() {
+  if (tab && here === site) {
+    const r = await chrome.tabs.sendMessage(tab.id, { type: 'report' }).catch(() => null);
+    if (r?.text) return r.text;
+  }
+  const key = 'report.' + site.id;
+  const saved = (await chrome.storage.local.get(key))[key];
+  if (!saved) $('diagText').textContent = T.noReport(site.name);
+  return saved?.text || null;
+}
+$('diagCopy').addEventListener('click', async () => {
+  const text = await getReport();
+  if (!text) return;
+  await navigator.clipboard.writeText(text);
+  $('diagCopy').textContent = T.copied;
+  setTimeout(() => ($('diagCopy').textContent = T.diagCopy), 1500);
+});
+$('diagSave').addEventListener('click', async () => {
+  const text = await getReport();
+  if (!text) return;
+  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/markdown' })),
+    download: `sitetrim-raport-${site.id}-${new Date().toISOString().slice(0, 10)}.md` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+// Fałszywy alarm: liczymy od nowa, dziennik zostaje
+$('diagDismiss').addEventListener('click', async () => {
+  const state = (await chrome.storage.local.get(monitorKey()))[monitorKey()];
+  for (const o of Object.values(state.options)) Object.assign(o, { broken: 0, miss: [] });
+  await chrome.storage.local.set({ [monitorKey()]: state });
+  paintDiag();
+});
 
 // Całe okienko w wybranym języku (także po zmianie języka, bez przeładowania)
 function build() {
@@ -149,14 +217,13 @@ $('status').addEventListener('click', () => checkUpdate(true));
 
 // Adres karty widzimy tylko po kliknięciu ikony (uprawnienie activeTab)
 async function currentSite() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   try { return ST.siteFor(new URL(tab.url).hostname); } catch (_) { return null; }
 }
 
 (async () => {
   $('ver').textContent = 'v' + version;
-  const [settings, here] = await Promise.all([chrome.storage.sync.get(ST.DEFAULTS), currentSite()]);
-  S = settings;
+  [S, here] = await Promise.all([chrome.storage.sync.get(ST.DEFAULTS), currentSite()]);
   if (here) site = here;
   $('note').hidden = !!here;
   build();

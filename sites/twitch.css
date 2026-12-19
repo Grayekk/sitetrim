@@ -28,6 +28,8 @@ html[data-st~="gradient"] [data-st-gradient] {
 
 html[data-st~="shortChat"] [data-test-selector="chat-scrollable-area__message-container"] > :nth-last-child(n+61),
 
+html[data-st~="hideHome"] [data-a-target="front-page-carousel"],
+
 html[data-st~="hideOverlay"] .extensions-video-overlay-size-container,
 
 /* ===== Ukrywanie elementów ===== */

@@ -8,6 +8,13 @@ Wszystkie ważniejsze zmiany w SiteTrim (do wersji 1.1: Kick Optimizer). Format 
 
 ## [Nieopublikowane]
 
+## [2.2] – 2026-12-19
+
+### Dodano
+- **Usuń polecany stream z głównej** (Kick i Twitch, domyślnie wyłączone) – cała karuzela znika, a strona zaczyna się od list kanałów.
+- **Samokontrola** – wtyczka sama sprawdza, czy strona nie zmieniła elementów, na których opierają się opcje. Gdy któryś zniknie, na ikonie pojawia się **!**, a w okienku widać, które opcje mogą nie działać.
+- **Miniraport** – przyciski **Kopiuj raport** i **Zapisz plik** dają gotowy opis do naprawy: czego brakuje, jakie podobne nazwy są teraz na stronie, co ją obciąża i dziennik zmian. Raport zostaje w przeglądarce, dopóki sam go nie wyślesz.
+
 ## [2.1] – 2026-12-19
 
 ### Dodano

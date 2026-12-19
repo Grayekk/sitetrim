@@ -13,7 +13,8 @@
     const value = ST.active(site, settings).join(' ');
     if (value) root.setAttribute('data-st', value);
     else root.removeAttribute('data-st');
-    const stop = ST.active(site, settings).includes('stopHome');
+    // usunięty z widoku film też musi stać, bo inaczej grałby i pobierał dane w ukryciu
+    const stop = ST.active(site, settings).some((id) => id === 'stopHome' || id === 'hideHome');
     if (stop && !stopHome) document.querySelectorAll(site.homeVideo).forEach((v) => v.pause());
     stopHome = stop;
   }
@@ -36,4 +37,7 @@
     const mark = ST.markFor(site, e.animationName);
     if (mark && e.target instanceof Element && !e.target.hasAttribute(mark)) e.target.setAttribute(mark, '');
   }, { capture: true, passive: true });
+
+  // Samokontrola tylko na głównej domenie (bez paneli twórcy itp.)
+  if (location.hostname.replace(/^www\./, '') === site.host) STMonitor.start(site);
 })();

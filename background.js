@@ -50,6 +50,21 @@ async function knownUpdate() {
   return update && isNewer(update.version, chrome.runtime.getManifest().version) ? update : null;
 }
 
+// Ikona: NEW = jest nowsza wersja, ! = samokontrola (monitor.js) wykryła zmianę na stronie
+async function paintBadge() {
+  const all = await chrome.storage.local.get(ST.SITES.map((s) => 'monitor.' + s.id));
+  const { version } = chrome.runtime.getManifest();
+  const broken = Object.values(all).some((m) => m.version === version && Object.values(m.options).some((o) => o.broken));
+  const text = (await knownUpdate()) ? 'NEW' : broken ? '!' : '';
+  await chrome.action.setBadgeText({ text });
+  if (!text) return;
+  await chrome.action.setBadgeBackgroundColor({ color: text === 'NEW' ? '#d42f26' : '#ffb020' });
+  await chrome.action.setBadgeTextColor({ color: text === 'NEW' ? '#ffffff' : '#1b1b1f' });
+}
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && Object.keys(changes).some((k) => k.startsWith('monitor.'))) paintBadge();
+});
+
 async function checkUpdate(force) {
   const { checkedAt = 0 } = await chrome.storage.local.get('checkedAt');
   if (force || Date.now() - checkedAt >= UPDATE_EVERY) {
@@ -72,11 +87,7 @@ async function checkUpdate(force) {
     }
   }
   const update = await knownUpdate();
-  await chrome.action.setBadgeText({ text: update ? 'NEW' : '' });
-  if (update) {
-    await chrome.action.setBadgeBackgroundColor({ color: '#d42f26' });
-    await chrome.action.setBadgeTextColor({ color: '#ffffff' });
-  }
+  await paintBadge();
   const { checkFailed } = await chrome.storage.local.get('checkFailed');
   return { ok: !!update || !checkFailed, update };
 }

@@ -18,6 +18,12 @@ body:
     validations:
       required: true
 
+  - type: textarea
+    id: report
+    attributes:
+      label: Miniraport
+      description: W okienku wtyczki kliknij „Kopiuj raport” i wklej go tutaj.
+
   - type: input
     id: url
     attributes:

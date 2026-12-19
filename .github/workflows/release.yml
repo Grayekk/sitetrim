@@ -36,7 +36,7 @@ jobs:
 
       - name: Testy
         if: steps.exists.outputs.skip == 'false'
-        run: node --test test/sites.test.js
+        run: node --test test/sites.test.js test/monitor.test.js
 
       - name: Spakuj wtyczkę
         if: steps.exists.outputs.skip == 'false'

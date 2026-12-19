@@ -61,6 +61,14 @@ input[type=checkbox].big:checked::after { transform: translateX(22px); }
 .upd-links a.primary { background: var(--red); color: #fff; }
 .update-bar small { color: var(--text-2); }
 
+.diag { margin-top: 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface-2); }
+.diag.bad { margin-top: 10px; border-color: #ffb020; background: rgba(255, 176, 32, .12); }
+.diag.bad small { color: var(--text-2); }
+.diag-btns { display: flex; gap: 6px; margin-top: 8px; }
+.diag .btn { min-height: 28px; padding: 0 6px; font-size: 12px; }
+.row.bad .txt::before { content: "!"; display: inline-block; width: 16px; margin-right: 6px; border-radius: 50%; background: #ffb020; color: #1b1b1f;
+  font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
+
 footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 .btn { width: 100%; min-height: 34px; border: 1px solid var(--border-strong); border-radius: var(--r-sm);
   background: var(--surface-3); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
