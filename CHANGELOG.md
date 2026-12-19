@@ -8,6 +8,11 @@ Wszystkie ważniejsze zmiany w Kick Optimizer. Format oparty na [Keep a Changelo
 
 ## [Nieopublikowane]
 
+## [1.1] – 2026-12-19
+
+### Dodano
+- **Proste rogi odtwarzacza** – nowy przełącznik (domyślnie włączony), który usuwa zaokrąglenie narożników filmu.
+
 ## [1.0] – 2026-12-19
 
 Pierwsza wersja.
@@ -19,5 +24,6 @@ Pierwsza wersja.
 - **Okienko** z osobnym przełącznikiem dla każdej opcji i jednym głównym. Zmiany działają od razu, bez odświeżania strony.
 - Język polski i angielski, przywracanie domyślnych, powiadomienie o nowej wersji i samo-przeładowanie.
 
-[Nieopublikowane]: https://github.com/Grayekk/kick-optimizer/compare/v1.0...HEAD
+[Nieopublikowane]: https://github.com/Grayekk/kick-optimizer/compare/v1.1...HEAD
+[1.1]: https://github.com/Grayekk/kick-optimizer/compare/v1.0...v1.1
 [1.0]: https://github.com/Grayekk/kick-optimizer/releases/tag/v1.0

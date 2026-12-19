@@ -39,6 +39,8 @@ html[data-ko~="scroll"] [data-ko-scroll]::after {
   animation: none !important;
 }
 
+html[data-ko~="squarePlayer"] [data-stream-zoom-target] { border-radius: 0 !important; }
+
 /* ===== Ukrywanie elementów ===== */
 
 html[data-ko~="hideKicks"] [data-testid="kicks-top-nav"],

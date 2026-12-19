@@ -45,6 +45,7 @@ Pomiar na jednym kanale na żywo (Brave, Windows 11, okno 1600×900), na przemia
 - **Paski celu** – stają paski na celach subów i obserwujących, które normalnie ruszają się bez przerwy.
 - **Przewijany ranking** – nicki nad czatem stoją w miejscu.
 - **Efekty przewijania** – znika zanikanie i rozmywanie krawędzi list, zakładek i czatu.
+- **Proste rogi odtwarzacza** – film bez zaokrąglonych narożników.
 
 ### 🙈 Ukrywanie elementów (domyślnie wyłączone)
 - KICKs na górnym pasku, ikona nagród, przyciski prezentów, baner „Replay”.
@@ -146,7 +147,7 @@ Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo uru
 
 **Measured on one live channel** (Brave, Windows 11, 1600×900 window): CPU use of the browser's GPU process dropped from about 55% to 11% of one core with Kick's ambient mode on, and from about 36% to 13% with it off. Your numbers will differ.
 
-**On by default:** no ambient glow, no glass blur, no animations or transitions, still goal stripes, still leaderboard, no scroll fades.
+**On by default:** no ambient glow, no glass blur, no animations or transitions, still goal stripes, still leaderboard, no scroll fades, square player corners.
 
 **Optional:** hide KICKs, rewards, gift buttons, the “Replay” banner, viewer count, leaderboard, recommended channels or the whole sidebar (it comes back while the mini player is in it); block player analytics (`platform.datazoom.io`).
 

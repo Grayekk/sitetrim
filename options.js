@@ -23,7 +23,10 @@
           en: ['Stop the scrolling leaderboard', 'The names sliding above the chat'] },
         { id: 'scroll', on: true,
           pl: ['Wyłącz efekty przewijania', 'Zanikanie i rozmywanie krawędzi list, zakładek i czatu'],
-          en: ['Turn off scroll effects', 'Fading and blurring edges of lists, tabs and chat'] }
+          en: ['Turn off scroll effects', 'Fading and blurring edges of lists, tabs and chat'] },
+        { id: 'squarePlayer', on: true,
+          pl: ['Proste rogi odtwarzacza', 'Film bez zaokrąglonych narożników'],
+          en: ['Square player corners', 'Video without rounded corners'] }
       ]
     },
     {
