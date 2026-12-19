@@ -9,3 +9,6 @@ desktop.ini
 .vscode/
 .idea/
 .claude/
+
+# tworzone przez przeglądarkę po wgraniu folderu
+_metadata/
