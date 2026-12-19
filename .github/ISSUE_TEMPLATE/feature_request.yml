@@ -1,0 +1,17 @@
+name: 💡 Pomysł albo nowa opcja
+description: Zaproponuj, co jeszcze wyłączyć lub ukryć na Kicku.
+title: "[Pomysł] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Opis
+      description: Co chcesz wyłączyć, ukryć albo zmienić i dlaczego? Zrzut ekranu z zaznaczonym elementem bardzo pomaga.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Strona, na której to widać
+      placeholder: https://kick.com/...

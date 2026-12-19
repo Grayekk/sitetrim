@@ -1,0 +1,54 @@
+name: 🐞 Coś przestało działać
+description: Opcja nie działa, zniknęło za dużo albo Kick zachowuje się dziwnie.
+title: "[Błąd] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dzięki za zgłoszenie! Kick często zmienia stronę, więc reguły czasem trzeba poprawić.
+        Najszybciej zgłosisz problem przyciskiem **„Coś nie działa? Zgłoś problem”** na dole okienka wtyczki – wersja, przeglądarka i włączone opcje wpiszą się same.
+        *You can write in English too.*
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Co się dzieje?
+      description: Co powinno się stać, a co dzieje się zamiast tego? Zrzut ekranu bardzo pomaga.
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Na jakiej stronie Kicka?
+      placeholder: https://kick.com/...
+
+  - type: input
+    id: options
+    attributes:
+      label: Włączone opcje
+      description: Jeśli wiesz, po wyłączeniu której opcji problem znika, dopisz ją w opisie wyżej.
+
+  - type: input
+    id: version
+    attributes:
+      label: Wersja Kick Optimizer
+      description: Widać ją w nagłówku okienka.
+      placeholder: "1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Przeglądarka i system
+      placeholder: Np. Brave / Windows 11
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Sprawdzone
+      options:
+        - label: Problem znika po wyłączeniu głównego przełącznika Kick Optimizer.
+        - label: Odświeżyłem(-am) stronę (F5) i mam najnowszą wersję z zakładki Releases.
