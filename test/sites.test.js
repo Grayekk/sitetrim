@@ -19,7 +19,8 @@ for (const s of ST.SITES) {
   test(s.name + ': opcje i reguły CSS zgadzają się w obie strony', () => {
     const css = read(`sites/${s.id}.css`);
     const inCss = new Set([...css.matchAll(/data-st~="(\w+)"/g)].map((m) => m[1]));
-    assert.deepEqual([...inCss].sort(), s.options.filter((o) => !o.network).map((o) => o.id).sort());
+    assert.deepEqual([...inCss].sort(), s.options.filter((o) => !o.network && !o.script).map((o) => o.id).sort());
+    if (s.options.some((o) => o.id === 'stopHome')) assert.ok(s.homeVideo);
     for (const [, mark] of s.animations) assert.ok(css.includes(`[data-st-${mark}]`), mark);
   });
 

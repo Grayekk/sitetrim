@@ -6,6 +6,8 @@
   const SITES = [
     {
       id: 'kick', name: 'Kick', host: 'kick.com', color: '#53fc18',
+      // Film, który sam rusza na stronie głównej (opcja stopHome). Miniodtwarzacz jest poza karuzelą.
+      homeVideo: '[data-testid="carousel"] video',
       groups: [
         {
           pl: 'Efekty i animacje', en: 'Effects and animations',
@@ -27,7 +29,15 @@
               en: ['Stop the scrolling leaderboard', 'The names sliding above the chat'] },
             { id: 'scroll', on: true,
               pl: ['Wyłącz efekty przewijania', 'Zanikanie i rozmywanie krawędzi list, zakładek i czatu'],
-              en: ['Turn off scroll effects', 'Fading and blurring edges of lists, tabs and chat'] },
+              en: ['Turn off scroll effects', 'Fading and blurring edges of lists, tabs and chat'] }
+          ]
+        },
+        {
+          pl: 'Odtwarzacz', en: 'Player',
+          options: [
+            { id: 'stopHome', on: true,
+              pl: ['Nie odpalaj streama na głównej', 'Polecany stream nie gra sam. Miniodtwarzacz działa dalej'],
+              en: ['No autoplay on the home page', 'The featured stream stays stopped. The mini player still works'] },
             { id: 'squarePlayer', on: true,
               pl: ['Proste rogi odtwarzacza', 'Film bez zaokrąglonych narożników'],
               en: ['Square player corners', 'Video without rounded corners'] }
@@ -65,6 +75,8 @@
     },
     {
       id: 'twitch', name: 'Twitch', host: 'twitch.tv', color: '#a970ff',
+      homeVideo: '[data-a-target="front-page-carousel"] video',
+      playButton: '[data-a-target="front-page-carousel"] [data-a-target="player-play-pause-button"]',
       groups: [
         {
           pl: 'Efekty i animacje', en: 'Effects and animations',
@@ -83,6 +95,9 @@
         {
           pl: 'Czat i wideo', en: 'Chat and video',
           options: [
+            { id: 'stopHome', on: true, script: true,
+              pl: ['Nie odpalaj streama na głównej', 'Polecany stream rusza dopiero po kliknięciu ▶'],
+              en: ['No autoplay on the home page', 'The featured stream starts only when you press ▶'] },
             { id: 'shortChat', on: true,
               pl: ['Krótszy czat', 'Tylko 60 ostatnich wiadomości zamiast ok. 150'],
               en: ['Shorter chat', 'Only the last 60 messages instead of about 150'] },

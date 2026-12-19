@@ -8,6 +8,11 @@ Wszystkie ważniejsze zmiany w SiteTrim (do wersji 1.1: Kick Optimizer). Format 
 
 ## [Nieopublikowane]
 
+## [2.1] – 2026-12-19
+
+### Dodano
+- **Nie odpalaj streama na głównej** (Kick i Twitch, domyślnie włączone) – polecany stream na stronie głównej nie gra sam i nic nie pobiera. Miniodtwarzacz działa dalej, a na Twitchu film ruszy po kliknięciu ▶.
+
 ## [2.0] – 2026-12-19
 
 **Kick Optimizer nazywa się teraz SiteTrim** i obsługuje więcej niż jedną stronę. Ustawienia Kicka przenoszą się same.
@@ -36,7 +41,8 @@ Pierwsza wersja.
 - **Okienko** z osobnym przełącznikiem dla każdej opcji i jednym głównym. Zmiany działają od razu, bez odświeżania strony.
 - Język polski i angielski, przywracanie domyślnych, powiadomienie o nowej wersji i samo-przeładowanie.
 
-[Nieopublikowane]: https://github.com/Grayekk/sitetrim/compare/v2.0...HEAD
+[Nieopublikowane]: https://github.com/Grayekk/sitetrim/compare/v2.1...HEAD
+[2.1]: https://github.com/Grayekk/sitetrim/compare/v2.0...v2.1
 [2.0]: https://github.com/Grayekk/sitetrim/compare/v1.1...v2.0
 [1.1]: https://github.com/Grayekk/sitetrim/compare/v1.0...v1.1
 [1.0]: https://github.com/Grayekk/sitetrim/releases/tag/v1.0

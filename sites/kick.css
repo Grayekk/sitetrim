@@ -41,6 +41,9 @@ html[data-st~="scroll"] [data-st-scroll]::after {
 
 html[data-st~="squarePlayer"] [data-stream-zoom-target] { border-radius: 0 !important; }
 
+/* Sam film wstrzymuje content.js; tu znika znaczek ładowania, który zostałby na obrazku */
+html[data-st~="stopHome"] [data-testid="carousel"] .animate-spin { display: none !important; }
+
 /* ===== Ukrywanie elementów ===== */
 
 html[data-st~="hideKicks"] [data-testid="kicks-top-nav"],

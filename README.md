@@ -48,11 +48,13 @@ Na innych stronach wtyczka **w ogóle się nie uruchamia**. Chcesz kolejną? [Za
 ## ✨ Funkcje
 
 ### 🟢 Kick
+- **Cisza na stronie głównej** (domyślnie włączona) – polecany stream nie odpala się sam i nic nie pobiera. Miniodtwarzacz działa dalej.
 - **Efekty i animacje** (domyślnie wyłączane): poświata (ambient mode), rozmycie „szkła”, animacje i przejścia, paski celu, przewijany ranking, efekty przewijania, zaokrąglone rogi odtwarzacza.
 - **Do ukrycia**: KICKs, nagrody, prezenty, baner „Replay”, licznik widzów, ranking, polecane kanały, cały pasek boczny (wraca, gdy gra w nim miniodtwarzacz).
 - **Do zablokowania**: analityka odtwarzacza (`platform.datazoom.io`).
 
 ### 🟣 Twitch
+- **Cisza na stronie głównej** (domyślnie włączona) – polecany stream rusza dopiero po kliknięciu ▶.
 - **Efekty i animacje** (domyślnie wyłączane): animacje i przejścia, w tym hype train i konfetti, przewijany ranking prezentów, przelewające się tło prezentów.
 - **Krótszy czat** (domyślnie włączony) – zostaje 60 ostatnich wiadomości zamiast ok. 150. Przewijając czat w górę, zobaczysz tylko te 60.
 - **Nakładki na filmie** (domyślnie ukryte) – interaktywne dodatki streamera. Jeśli z nich korzystasz, wyłącz tę opcję.
@@ -148,7 +150,7 @@ Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.m
 | `sites.js` | Wszystkie strony i ich opcje: nazwy, opisy, wartości domyślne |
 | `sites/*.css` | Reguły dla każdej strony |
 | `rules/*.json` | Blokady analityki dla każdej strony |
-| `content.js` | Na stronie: mówi, które reguły mają działać, i oznacza animacje po nazwie |
+| `content.js` | Na stronie: mówi, które reguły mają działać, i oznacza animacje po nazwie, wstrzymuje stream na głównej |
 | `background.js` | Service worker: blokady, sprawdzanie aktualizacji, samo-przeładowanie |
 | `popup.html` / `popup.js` / `styles.css` | Okienko |
 | `_locales/` | Opis wtyczki na stronie rozszerzeń |
@@ -177,6 +179,8 @@ Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo uru
 **Kick, on by default:** no ambient glow, no glass blur, no animations, still goal stripes and leaderboard, no scroll fades, square player corners.
 
 **Twitch, on by default:** no animations (including the hype train and confetti), still leaderboard and gift backgrounds, chat limited to the last 60 messages, no extension overlays on the video.
+
+**Both sites, on by default:** the featured stream on the home page does not autoplay; the mini player still works.
 
 **Optional:** hide sidebars, viewer counts, highlights, gift, Bits and Prime buttons; plain 7TV name colours; block analytics.
 
