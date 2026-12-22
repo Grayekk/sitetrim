@@ -13,6 +13,8 @@ const TEXT = {
     report: 'Coś nie działa? Zgłoś problem', lang: 'Język', auto: 'Język: auto',
     newVer: 'Dostępna nowa wersja', download: 'Pobierz', whatsNew: 'Co nowego',
     updHint: 'Rozpakuj paczkę do folderu wtyczki i podmień pliki. Przeładuje się sama, a ustawienia zostaną.',
+    updHintFx: 'Kliknij Pobierz i potwierdź instalację w Firefoksie. Ustawienia zostaną.',
+    noAccess: (s) => `Firefox nie pozwala wtyczce działać na ${s}`, allow: 'Zezwól', allowed: 'Gotowe. Odśwież otwarte karty (F5)',
     latest: 'Masz najnowszą wersję – kliknij, aby sprawdzić ponownie',
     failed: 'Nie udało się sprawdzić wersji – kliknij, aby spróbować ponownie', checking: 'Sprawdzam…'
   },
@@ -28,6 +30,8 @@ const TEXT = {
     report: 'Something broken? Report it', lang: 'Language', auto: 'Language: auto',
     newVer: 'New version available', download: 'Download', whatsNew: "What's new",
     updHint: 'Unzip the package into the extension folder and replace the files. It reloads itself and keeps your settings.',
+    updHintFx: 'Click Download and confirm the installation in Firefox. Your settings stay.',
+    noAccess: (s) => `Firefox does not let the extension run on ${s}`, allow: 'Allow', allowed: 'Done. Refresh open tabs (F5)',
     latest: 'You have the latest version – click to check again',
     failed: 'Could not check the version – click to try again', checking: 'Checking…'
   }
@@ -74,7 +78,24 @@ function showSite(next) {
     }))));
   paint();
   paintDiag();
+  paintAccess();
 }
+
+// ===== Dostęp do strony: w Firefoksie można go odebrać, a po aktualizacji nie obejmuje nowych stron =====
+const origins = () => ({ origins: [`https://${site.host}/*`, `https://*.${site.host}/*`] });
+async function paintAccess() {
+  const shown = site;
+  const missing = ST.isFirefox() && !(await chrome.permissions.contains(origins()));
+  if (shown !== site) return;
+  $('access').hidden = !missing;
+  $('allow').hidden = false;
+  $('accessText').textContent = T.noAccess(site.name);
+}
+$('allow').addEventListener('click', async () => {
+  if (!(await chrome.permissions.request(origins()))) return;
+  $('allow').hidden = true;
+  $('accessText').textContent = T.allowed;
+});
 
 // ===== Samokontrola: stan z monitor.js i raport do skopiowania =====
 const monitorKey = () => 'monitor.' + site.id;
@@ -139,6 +160,7 @@ function build() {
   T = TEXT[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach((e) => (e.textContent = T[e.dataset.t]));
+  if (ST.isFirefox()) $('updHint').textContent = T.updHintFx;
   $('sites').setAttribute('aria-label', T.sites);
   $('sites').replaceChildren(...ST.SITES.map((s) => {
     const b = el('button', { type: 'button', textContent: s.name });
@@ -187,8 +209,7 @@ $('reset').addEventListener('click', () => {
 
 // Formularz na GitHubie z wpisaną wersją wtyczki, przeglądarką, stroną i włączonymi opcjami
 $('report').addEventListener('click', () => {
-  const chromium = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || '';
-  const browser = [navigator.brave ? 'Brave' : '', 'Chromium ' + chromium, navigator.userAgentData?.platform]
+  const browser = [navigator.brave ? 'Brave' : '', ST.browser(), navigator.userAgentData?.platform || navigator.platform]
     .filter(Boolean).join(' / ');
   $('report').href = REPO + '/issues/new?' + new URLSearchParams({
     template: 'bug_report.yml', version, browser, options: site.name + ': ' + ST.active(site, S).join(', ')

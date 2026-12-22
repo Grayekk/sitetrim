@@ -1,6 +1,6 @@
-// SiteTrim – service worker: blokada analityki, sprawdzanie aktualizacji (GitHub Releases)
+// SiteTrim – tło (service worker, a w Firefoksie skrypt w tle): blokada analityki, sprawdzanie aktualizacji (GitHub Releases)
 // i samo-przeładowanie wtyczki wgranej z folderu.
-importScripts('sites.js');
+if (typeof importScripts === 'function') importScripts('sites.js'); // w Firefoksie wczytuje go manifest
 
 // ===== Przeniesienie ustawień z Kick Optimizer 1.x („ambient” → „kick.ambient”) =====
 async function migrate() {
@@ -72,7 +72,9 @@ async function checkUpdate(force) {
       const r = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const rel = await r.json();
-      const zip = (rel.assets || []).find((a) => /\.zip$/i.test(a.name));
+      // Firefox instaluje na stałe tylko podpisaną paczkę .xpi; bez niej odsyłamy na stronę wydania
+      const wanted = ST.isFirefox() ? /^sitetrim-firefox-v[\d.]+\.xpi$/i : /\.zip$/i;
+      const zip = (rel.assets || []).find((a) => wanted.test(a.name));
       await chrome.storage.local.set({
         checkedAt: Date.now(), checkFailed: false,
         update: {
@@ -108,7 +110,9 @@ async function reloadIfFolderChanged() {
 
 function start(force) {
   chrome.alarms.create('update', { periodInMinutes: 6 * 60 });
-  chrome.alarms.create('selfreload', { periodInMinutes: 0.5 });
+  // wtyczki zainstalowanej na stałe nie ma po co budzić co pół minuty
+  chrome.management.getSelf().then(({ installType }) => (installType === 'development'
+    ? chrome.alarms.create('selfreload', { periodInMinutes: 0.5 }) : chrome.alarms.clear('selfreload')));
   enqueue(migrate);
   enqueue(syncAnalytics);
   checkUpdate(force);

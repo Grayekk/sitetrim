@@ -57,6 +57,15 @@ test('animacje są rozpoznawane po nazwie, obce zostają', () => {
   for (const n of ['reel-spin', 'dvEfcS', '', undefined]) assert.equal(ST.markFor(twitch, n), null);
 });
 
+test('Firefox: manifest różni się tylko tłem i danymi dla Mozilli', () => {
+  const { background, browser_specific_settings, ...rest } = require('../tools/firefox.js').firefoxManifest(manifest);
+  const { background: _bg, minimum_chrome_version, ...common } = manifest;
+  assert.deepEqual(rest, common);
+  assert.deepEqual(background, { scripts: ['sites.js', 'background.js'] });
+  // zmiana id odcięłaby zainstalowane wtyczki od ustawień i aktualizacji
+  assert.equal(browser_specific_settings.gecko.id, 'sitetrim@grayekk.github.io');
+});
+
 test('manifest wskazuje istniejące pliki', () => {
   const files = [...manifest.content_scripts.flatMap((c) => [...c.css, ...c.js]), manifest.background.service_worker,
     manifest.action.default_popup, ...Object.values(manifest.icons), ...rulesets.map((r) => r.path)];

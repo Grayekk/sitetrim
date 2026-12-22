@@ -166,7 +166,7 @@
       `# SiteTrim: miniraport – ${site.name}`, '',
       `- Data: ${when(Date.now())}`,
       `- Wersja wtyczki: ${chrome.runtime.getManifest().version}`,
-      `- Przeglądarka: Chromium ${(navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || '?'}, okno ${innerWidth}×${innerHeight}`,
+      `- Przeglądarka: ${ST.browser()}, okno ${innerWidth}×${innerHeight}`,
       `- Rodzaj strony: ${PAGES[pageType(site, location.pathname)]}, elementów: ${document.getElementsByTagName('*').length}`,
       `- 7TV: ${document.querySelector('[class*="seventv"]') ? 'tak' : 'nie'}`,
       '', '## Co mogło się zepsuć', ''

@@ -10,7 +10,7 @@ Wyłącza zbędne animacje i efekty, które obciążają komputer. Każda strona
 
 [![Wersja](https://img.shields.io/github/v/release/Grayekk/sitetrim?label=wersja&color=ffb020)](https://github.com/Grayekk/sitetrim/releases/latest)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4)
-![Przeglądarki](https://img.shields.io/badge/Brave%20%7C%20Chrome%20%7C%20Edge-obsługiwane-2ea44f)
+![Przeglądarki](https://img.shields.io/badge/Brave%20%7C%20Chrome%20%7C%20Edge%20%7C%20Firefox-obsługiwane-2ea44f)
 ![Języki](https://img.shields.io/badge/języki-PL%20%7C%20EN-blueviolet)
 
 [**⬇️ Pobierz najnowszą wersję**](https://github.com/Grayekk/sitetrim/releases/latest) · [Instalacja](#-instalacja) · [Lista zmian](CHANGELOG.md) · [Zgłoś problem](https://github.com/Grayekk/sitetrim/issues/new?template=bug_report.yml)
@@ -104,6 +104,7 @@ Zużycie procesora zmierzone na jednym komputerze (Windows 11, okno 1600×900), 
 
 ## 📦 Instalacja
 
+### Brave, Chrome, Edge
 1. Pobierz najnowszy plik **`sitetrim-vX.Y.zip`** z zakładki [**Releases**](https://github.com/Grayekk/sitetrim/releases/latest) i rozpakuj go do folderu.
 2. Otwórz stronę rozszerzeń:
    - Brave: `brave://extensions`
@@ -115,7 +116,15 @@ Zużycie procesora zmierzone na jednym komputerze (Windows 11, okno 1600×900), 
 
 > 💡 Możesz też sklonować repozytorium (`git clone https://github.com/Grayekk/sitetrim.git`) i załadować folder bezpośrednio.
 
-### Aktualizacja
+### Firefox (od wersji 140)
+Z zakładki [**Releases**](https://github.com/Grayekk/sitetrim/releases/latest) pobierz plik dla Firefoksa:
+
+- **`sitetrim-firefox-vX.Y.xpi`** – paczka podpisana przez Mozillę. Otwórz ją w Firefoksie i potwierdź instalację.
+- **`sitetrim-firefox-vX.Y-unsigned.xpi`** – paczka bez podpisu, gdy podpisanej nie ma. Działa **do zamknięcia Firefoksa**: otwórz `about:debugging#/runtime/this-firefox`, kliknij **Tymczasowo wczytaj dodatek** i wskaż plik.
+
+Potem odśwież otwarte karty Kicka i Twitcha (F5). Gdy wyjdzie nowa wersja, kliknij **Pobierz** w okienku i zainstaluj ją na poprzedniej. Ustawienia zostają.
+
+### Aktualizacja w Brave, Chrome i Edge
 1. Gdy wyjdzie nowa wersja, na ikonie pojawi się **NEW**, a w okienku pasek z przyciskiem **Pobierz**.
 2. Rozpakuj pobraną paczkę **do tego samego folderu** i podmień pliki.
 3. Wtyczka zauważy nowe pliki i **przeładuje się sama** w ciągu pół minuty. Ustawienia zostają zachowane, a otwarte karty trzeba odświeżyć (F5).
@@ -148,7 +157,8 @@ Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.m
    Pole `check` mówi samokontroli, po czym poznać, że opcja ma jeszcze na czym działać.
 2. Dodaj `sites/<strona>.css` z regułą `html[data-st~="nazwaOpcji"] …` dla każdej opcji.
 3. Dopisz domenę w `content_scripts` w `manifest.json`. Jeśli strona ma opcję sieciową, dodaj też `rules/<strona>.json`.
-4. Uruchom `node --test` – test sprawdzi, czy wszystko do siebie pasuje.
+4. W Firefoksie po aktualizacji trzeba zezwolić na nową stronę – okienko samo o to poprosi.
+5. Uruchom `node --test` – test sprawdzi, czy wszystko do siebie pasuje.
 
 ---
 
@@ -162,9 +172,10 @@ Co się zmieniło w kolejnych wersjach – zobacz [**CHANGELOG.md**](CHANGELOG.m
 | `rules/*.json` | Blokady analityki dla każdej strony |
 | `content.js` | Na stronie: mówi, które reguły mają działać, i oznacza animacje po nazwie, wstrzymuje stream na głównej |
 | `monitor.js` | Na stronie: samokontrola, dziennik zmian i miniraport |
-| `background.js` | Service worker: blokady, sprawdzanie aktualizacji, samo-przeładowanie |
+| `background.js` | Tło (service worker): blokady, sprawdzanie aktualizacji, samo-przeładowanie |
 | `popup.html` / `popup.js` / `styles.css` | Okienko |
 | `_locales/` | Opis wtyczki na stronie rozszerzeń |
+| `tools/firefox.js` | Składa wersję dla Firefoksa w `dist/firefox` |
 | `test/` | Testy (`node --test`) |
 | `.github/` | Automatyczne wydania (Actions) i szablony zgłoszeń |
 
@@ -176,6 +187,8 @@ Uruchom testy (`node --test`), a potem kliknij dwukrotnie **`aktualizuj.bat`** �
 
 Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo uruchomi testy i utworzy nowe wydanie** z paczką `.zip`. Opis wydania jest brany z sekcji o tym numerze w [`CHANGELOG.md`](CHANGELOG.md).
 
+**Firefox:** `node tools/firefox.js` składa wersję do wypróbowania w `dist/firefox` (w `about:debugging` wskaż jej `manifest.json`). Żeby wydania miały paczkę podpisaną, wygeneruj klucze na [addons.mozilla.org](https://addons.mozilla.org/developers/addon/api/key/) i zapisz je w ustawieniach repozytorium (*Settings → Secrets and variables → Actions*) jako `AMO_API_KEY` (JWT issuer) i `AMO_API_SECRET` (JWT secret).
+
 ---
 
 <details>
@@ -183,7 +196,7 @@ Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo uru
 
 <br>
 
-**SiteTrim** (formerly Kick Optimizer) is a lightweight extension for Brave, Chrome and Edge (Manifest V3) that makes heavy sites easier on your computer. It supports **Kick** and **Twitch** for now and does not run anywhere else. The popup detects the site in the current tab and shows its own set of one-click options. Animated emotes keep moving.
+**SiteTrim** (formerly Kick Optimizer) is a lightweight extension for Brave, Chrome, Edge and Firefox (Manifest V3) that makes heavy sites easier on your computer. It supports **Kick** and **Twitch** for now and does not run anywhere else. The popup detects the site in the current tab and shows its own set of one-click options. Animated emotes keep moving.
 
 <img src="docs/screenshots/twitch-en.png" width="280" alt="The extension popup with Twitch options, in English">
 
@@ -199,9 +212,11 @@ Gdy dodatkowo podbijesz `"version"` w `manifest.json`, GitHub Actions **samo uru
 
 **Measured on one computer:** the browser's GPU process dropped from about 55% to 11% of one CPU core on Kick with ambient mode on, and from about 46% to 10–33% on a busy Twitch channel during a hype train. On a calm Twitch channel there was no clear difference.
 
-**Install:** download `sitetrim-vX.Y.zip` from [Releases](https://github.com/Grayekk/sitetrim/releases/latest), unzip it, open `brave://extensions` / `chrome://extensions` / `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, then refresh open Kick and Twitch tabs.
+**Install (Brave, Chrome, Edge):** download `sitetrim-vX.Y.zip` from [Releases](https://github.com/Grayekk/sitetrim/releases/latest), unzip it, open `brave://extensions` / `chrome://extensions` / `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, then refresh open Kick and Twitch tabs.
 
-**Update:** when the icon shows **NEW**, click **Download** in the popup and unzip the package into the same folder. The extension reloads itself within half a minute.
+**Install (Firefox 140+):** open the signed `sitetrim-firefox-vX.Y.xpi` from [Releases](https://github.com/Grayekk/sitetrim/releases/latest) in Firefox. If only the `-unsigned` package is there, load it at `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on**; it lasts until Firefox closes.
+
+**Update:** when the icon shows **NEW**, click **Download** in the popup and unzip the package into the same folder. The extension reloads itself within half a minute. In Firefox, install the new package over the old one.
 
 **Privacy:** nothing is collected. The only network request is a version check on GitHub about every 12 hours.
 

@@ -19,11 +19,16 @@
       <a class="primary" id="updZip" target="_blank" rel="noopener" data-t="download"></a>
       <a id="updPage" target="_blank" rel="noopener" data-t="whatsNew"></a>
     </span>
-    <small data-t="updHint"></small>
+    <small id="updHint" data-t="updHint"></small>
   </div>
 
   <nav id="sites"></nav>
   <p id="note" hidden data-t="notHere"></p>
+
+  <div class="diag bad" id="access" hidden>
+    <b id="accessText"></b>
+    <span class="diag-btns"><button type="button" class="btn" id="allow" data-t="allow"></button></span>
+  </div>
 
   <label class="hero" id="hero">
     <span class="txt"><b id="heroTitle"></b><small id="heroCount" aria-live="polite"></small></span>

@@ -163,5 +163,10 @@
     return hit ? 'data-st-' + hit[1] : null;
   };
 
-  globalThis.ST = { SITES, DEFAULTS, siteFor, active, markFor };
+  // Np. "Firefox 158" albo "Chromium 143" – do raportów i do wyboru paczki z aktualizacją
+  const browser = () => (navigator.userAgent.match(/Firefox\/\d+|Chrome\/\d+/)?.[0] || 'Chromium ?')
+    .replace('Chrome', 'Chromium').replace('/', ' ');
+  const isFirefox = () => browser().startsWith('Firefox');
+
+  globalThis.ST = { SITES, DEFAULTS, siteFor, active, markFor, browser, isFirefox };
 })();

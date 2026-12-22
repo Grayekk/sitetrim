@@ -44,6 +44,24 @@ jobs:
           zip -r "sitetrim-v${{ steps.v.outputs.version }}.zip" \
             manifest.json *.js *.html *.css icons sites rules _locales
 
+      # Firefox instaluje na stałe tylko paczki podpisane przez Mozillę. Podpis powstaje, gdy w ustawieniach
+      # repozytorium są sekrety AMO_API_KEY i AMO_API_SECRET; bez nich dołączamy paczkę niepodpisaną.
+      - name: Spakuj wersję dla Firefoksa
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          node tools/firefox.js
+          if [ -n "$WEB_EXT_API_KEY" ] && [ -n "$WEB_EXT_API_SECRET" ] \
+            && npx --yes web-ext@10 sign --channel unlisted --source-dir dist/firefox --artifacts-dir dist/signed --approval-timeout 900000; then
+            mv dist/signed/*.xpi "sitetrim-firefox-v$VERSION.xpi"
+          else
+            echo "::warning::Paczka dla Firefoksa jest niepodpisana – da się ją wczytać tylko tymczasowo"
+            (cd dist/firefox && zip -r "../../sitetrim-firefox-v$VERSION-unsigned.xpi" .)
+          fi
+
       - name: Wyciągnij opis wersji z CHANGELOG.md
         if: steps.exists.outputs.skip == 'false'
         run: |
@@ -67,6 +85,6 @@ jobs:
         run: |
           if [ -f notes.md ]; then NOTES=(--notes-file notes.md); else NOTES=(--generate-notes); fi
           gh release create "v${{ steps.v.outputs.version }}" \
-            "sitetrim-v${{ steps.v.outputs.version }}.zip" \
+            "sitetrim-v${{ steps.v.outputs.version }}.zip" sitetrim-firefox-*.xpi \
             --title "SiteTrim v${{ steps.v.outputs.version }}" \
             "${NOTES[@]}"

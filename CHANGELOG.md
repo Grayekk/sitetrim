@@ -8,6 +8,15 @@ Wszystkie ważniejsze zmiany w SiteTrim (do wersji 1.1: Kick Optimizer). Format 
 
 ## [Nieopublikowane]
 
+## [2.3] – 2026-12-22
+
+### Dodano
+- **Firefox** (od wersji 140) – te same opcje co w Brave, Chrome i Edge. Osobna paczka `sitetrim-firefox-v….xpi`.
+- W Firefoksie okienko mówi, gdy przeglądarka nie dała wtyczce dostępu do strony, i pozwala go nadać.
+
+### Zmieniono
+- Wtyczka zainstalowana na stałe nie sprawdza już co pół minuty, czy zmieniły się jej pliki. Dotyczy to tylko wtyczek wgranych z folderu.
+
 ## [2.2] – 2026-12-19
 
 ### Dodano
@@ -48,7 +57,9 @@ Pierwsza wersja.
 - **Okienko** z osobnym przełącznikiem dla każdej opcji i jednym głównym. Zmiany działają od razu, bez odświeżania strony.
 - Język polski i angielski, przywracanie domyślnych, powiadomienie o nowej wersji i samo-przeładowanie.
 
-[Nieopublikowane]: https://github.com/Grayekk/sitetrim/compare/v2.1...HEAD
+[Nieopublikowane]: https://github.com/Grayekk/sitetrim/compare/v2.3...HEAD
+[2.3]: https://github.com/Grayekk/sitetrim/compare/v2.2...v2.3
+[2.2]: https://github.com/Grayekk/sitetrim/compare/v2.1...v2.2
 [2.1]: https://github.com/Grayekk/sitetrim/compare/v2.0...v2.1
 [2.0]: https://github.com/Grayekk/sitetrim/compare/v1.1...v2.0
 [1.1]: https://github.com/Grayekk/sitetrim/compare/v1.0...v1.1
